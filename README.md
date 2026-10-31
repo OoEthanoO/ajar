@@ -29,7 +29,9 @@ Phase 1, prototype (Nov–Dec):
 Phase 2, making the app excellent (Jan–Feb, started early):
 
 - [x] Keep readings on the phone, one a minute, and chart the last two hours
-- [ ] Alert when the air goes stale
+- [x] Alert when the air goes stale: one notification when CO₂ reaches
+      1200 ppm, then none until the room airs out below 800 ppm. Readings
+      and alerts keep coming while Ajar is in the background.
 - [ ] Home-screen widget
 
 ## Firmware

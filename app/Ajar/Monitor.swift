@@ -29,13 +29,17 @@ final class Monitor: NSObject {
     @ObservationIgnored private var central: CBCentralManager?
     @ObservationIgnored private var peripheral: CBPeripheral?
     @ObservationIgnored private var demoTask: Task<Void, Never>?
+    @ObservationIgnored private let onReading: @MainActor (SensorReading, _ isDemo: Bool) -> Void
 
     private static let serviceUUID = CBUUID(string: EnvironmentalSensing.serviceUUID)
     private static let co2UUID = CBUUID(string: EnvironmentalSensing.co2UUID)
     private static let temperatureUUID = CBUUID(string: EnvironmentalSensing.temperatureUUID)
     private static let humidityUUID = CBUUID(string: EnvironmentalSensing.humidityUUID)
 
-    override init() {
+    /// `onReading` runs for every new reading, even while Ajar is in the
+    /// background, so saving and alerts don't depend on the screen being on.
+    init(onReading: @escaping @MainActor (SensorReading, _ isDemo: Bool) -> Void = { _, _ in }) {
+        self.onReading = onReading
         super.init()
         central = CBCentralManager(delegate: self, queue: nil)
     }
@@ -77,6 +81,7 @@ final class Monitor: NSObject {
         if demoHistory.count > 150 {
             demoHistory.removeFirst(demoHistory.count - 150)
         }
+        onReading(next, true)
     }
 
     /// Starts looking for the monitor if Bluetooth is ready, or says why not.
@@ -186,5 +191,6 @@ extension Monitor: @preconcurrency CBPeripheralDelegate {
         }
         updated.date = .now
         reading = updated
+        onReading(updated, false)
     }
 }

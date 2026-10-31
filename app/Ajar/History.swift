@@ -37,3 +37,34 @@ struct HistorySampler {
         return true
     }
 }
+
+/// Handles each new reading: saves real ones to the history and raises the
+/// stale-air alert. It lives outside the views so it keeps working while
+/// Ajar is in the background.
+@MainActor
+final class Recorder {
+    private let context: ModelContext
+    private let alert: @MainActor (_ co2: Int) -> Void
+    private var sampler = HistorySampler()
+    private var alarm = StaleAirAlarm()
+
+    init(context: ModelContext, alert: @escaping @MainActor (_ co2: Int) -> Void) {
+        self.context = context
+        self.alert = alert
+    }
+
+    func handle(_ reading: SensorReading, isDemo: Bool) {
+        guard let co2 = reading.co2 else { return }
+        if !isDemo, sampler.shouldKeep(reading) {
+            context.insert(ReadingRecord(
+                date: reading.date,
+                co2: co2,
+                temperature: reading.temperature,
+                humidity: reading.humidity
+            ))
+        }
+        if alarm.shouldAlert(co2: co2) {
+            alert(co2)
+        }
+    }
+}

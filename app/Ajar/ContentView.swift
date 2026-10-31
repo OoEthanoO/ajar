@@ -2,9 +2,7 @@ import SwiftData
 import SwiftUI
 
 struct ContentView: View {
-    @State private var monitor = Monitor()
-    @State private var sampler = HistorySampler()
-    @Environment(\.modelContext) private var modelContext
+    let monitor: Monitor
 
     var body: some View {
         VStack(spacing: 16) {
@@ -60,21 +58,6 @@ struct ContentView: View {
         }
         .padding()
         .animation(.default, value: monitor.reading?.co2)
-        .onChange(of: monitor.reading) { _, reading in
-            save(reading)
-        }
-    }
-
-    /// Saves real readings, at most one a minute. Demo readings stay in memory.
-    private func save(_ reading: SensorReading?) {
-        guard !monitor.demoMode, let reading, let co2 = reading.co2,
-              sampler.shouldKeep(reading) else { return }
-        modelContext.insert(ReadingRecord(
-            date: reading.date,
-            co2: co2,
-            temperature: reading.temperature,
-            humidity: reading.humidity
-        ))
     }
 }
 
@@ -112,6 +95,6 @@ extension Monitor.Status {
 }
 
 #Preview {
-    ContentView()
+    ContentView(monitor: Monitor())
         .modelContainer(for: ReadingRecord.self, inMemory: true)
 }
