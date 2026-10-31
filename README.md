@@ -76,3 +76,9 @@ AjarWidget targets. Xcode also has to register the app group
 latest reading.
 
 The tests in `app/AjarTests` use Swift Testing. Run them with Cmd-U.
+
+The app icon, a door left ajar, is drawn in code by
+`app/Tools/MakeAppIcon.swift`. To change it, edit the drawing and run this
+from `app/`:
+
+    swift Tools/MakeAppIcon.swift Ajar/Assets.xcassets/AppIcon.appiconset/AppIcon.png
