@@ -33,9 +33,13 @@
 1. Flash the firmware (see the README) and open the serial monitor at
    115200 baud.
 2. A working sensor prints its serial number, then a reading every 5 seconds.
-3. If you see "No SCD41 found", check the four wires and the pin numbers. The
-   board then runs in demo mode and advertises as "Ajar Demo".
-4. The LED turns green below 800 ppm, amber from 800 ppm and red from 1200 ppm.
+3. The board prints the name it advertises, such as `Advertising as "Ajar 3F2A"`.
+   Each board has its own name, so write it on the board or its case. That's
+   how a teacher tells their monitor apart from the next classroom's in the
+   app.
+4. If you see "No SCD41 found", check the four wires and the pin numbers. The
+   board then runs in demo mode, and its name ends in "(demo)".
+5. The LED turns green below 800 ppm, amber from 800 ppm and red from 1200 ppm.
    Breathe gently on the sensor to watch it change.
 
 The DevKitC-1 has two USB-C ports. Serial output appears on the one labelled

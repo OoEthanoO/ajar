@@ -9,10 +9,14 @@ the firmware without the app.
 
 | Field | Value |
 |---|---|
-| Name | `Ajar`, or `Ajar Demo` when no sensor was found at startup |
+| Name | `Ajar` and the last four hex digits of the board's Bluetooth address, such as `Ajar 3F2A`. If no sensor was found at startup, the name ends in `(demo)`: `Ajar 3F2A (demo)`. |
 | Service UUID | `0x181A` (Environmental Sensing) |
 
-The app scans for the service UUID, not the name.
+The app scans for the service UUID, not the name. The first time it runs, it
+lists every monitor in range by name and signal strength, and the teacher picks
+theirs. After that, the app connects only to that monitor, using the identifier
+iOS gives it. That identifier differs from phone to phone, so each phone picks
+its monitor once.
 
 ## Service `0x181A`: Environmental Sensing
 

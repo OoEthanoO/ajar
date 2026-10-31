@@ -14,6 +14,7 @@
 #include <NimBLEDevice.h>
 #include <SensirionI2cScd4x.h>
 #include <Wire.h>
+#include <esp_mac.h>
 
 // ---- Configuration ----
 
@@ -118,9 +119,20 @@ void showAirQuality(uint16_t co2Ppm) {
 
 // ---- Bluetooth ----
 
+// Every unit has its own name, made from the last four hex digits of its
+// Bluetooth address, such as "Ajar 3F2A". With a monitor in each classroom,
+// the name is how a teacher picks theirs in the app, so write it on the case.
+String unitName() {
+  uint8_t mac[6] = {0};
+  esp_read_mac(mac, ESP_MAC_BT);
+  char name[24];
+  snprintf(name, sizeof name, "Ajar %02X%02X%s", mac[4], mac[5], demoMode ? " (demo)" : "");
+  return String(name);
+}
+
 void startBluetooth() {
-  const char* name = demoMode ? "Ajar Demo" : "Ajar";
-  NimBLEDevice::init(name);
+  const String name = unitName();
+  NimBLEDevice::init(name.c_str());
 
   NimBLEServer* server = NimBLEDevice::createServer();
   server->setCallbacks(new ServerCallbacks());
@@ -136,11 +148,11 @@ void startBluetooth() {
   humidityCharacteristic->setValue(kHumidityUnknown);
 
   NimBLEAdvertising* advertising = NimBLEDevice::getAdvertising();
-  advertising->setName(name);
+  advertising->setName(name.c_str());
   advertising->addServiceUUID(service->getUUID());
   advertising->enableScanResponse(true);
   advertising->start();
-  Serial.printf("Advertising as \"%s\"\n", name);
+  Serial.printf("Advertising as \"%s\"\n", name.c_str());
 }
 
 // Sets the three characteristics and notifies any connected phone.

@@ -35,6 +35,9 @@ Phase 2, making the app excellent (Jan–Feb, started early):
 - [x] Home-screen widget, small and medium. It shows the latest reading and
       what to do, and refreshes when the air changes level (at most every
       15 minutes otherwise, to stay within iOS's refresh budget).
+- [x] Pick your classroom's monitor. Each board advertises its own name,
+      such as "Ajar 3F2A". The app lists the monitors in range, remembers the
+      one you choose, and reconnects only to it. "Change" picks another.
 
 ## Firmware
 
@@ -57,7 +60,12 @@ Then, from this folder:
 USB port. If you plug into the native USB port instead, add
 `--board-options CDCOnBoot=cdc` to both `compile` and `upload`.
 
-With no sensor attached, the board advertises as "Ajar Demo" and sends
+Each board advertises its own name, "Ajar" plus the last four hex digits of
+its Bluetooth address, such as "Ajar 3F2A". The serial monitor prints it at
+startup. Write it on the board, because that's how a teacher picks theirs in
+the app.
+
+With no sensor attached, the board adds "(demo)" to its name and sends
 simulated readings, so the app can be tested before the sensor arrives.
 
 ## App
