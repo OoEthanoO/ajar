@@ -1,0 +1,9 @@
+.DS_Store
+
+# Xcode. The project is generated from app/project.yml by XcodeGen.
+app/Ajar.xcodeproj/
+xcuserdata/
+DerivedData/
+
+# Arduino build output
+firmware/**/build/

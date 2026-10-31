@@ -1,0 +1,62 @@
+# Ajar
+
+A Bluetooth CO₂ monitor for classrooms, plus the iPhone app that pairs with
+it. The plan and the reasons behind it are in [project.md](project.md).
+
+## Layout
+
+| Path | What's there |
+|---|---|
+| `firmware/ajar/` | ESP32-C6 firmware (Arduino). Reads the SCD41 and publishes readings over Bluetooth. |
+| `app/` | SwiftUI iPhone app. The Xcode project is generated from `app/project.yml`. |
+| `docs/protocol.md` | The Bluetooth format that the firmware and the app share. |
+| `docs/wiring.md` | Parts list and breadboard wiring. |
+
+## Status: phase 1, prototype (Nov–Dec)
+
+- [x] Bluetooth protocol, using the standard Environmental Sensing Service
+- [x] Firmware written, with a demo mode that runs when no sensor is wired
+- [x] Bare-bones app: finds the monitor and shows CO₂, temperature and
+      humidity. Its demo mode is what runs on the Simulator.
+- [ ] Compile the firmware (needs Rosetta; see below)
+- [ ] Get the parts and wire the breadboard
+- [ ] Flash the board and check readings in the serial monitor
+- [ ] Run the app on an iPhone and see live readings
+
+## Firmware
+
+Needs `arduino-cli` with the `esp32:esp32` core (3.3.x) and two libraries:
+NimBLE-Arduino (2.x) and Sensirion I2C SCD4x (1.x).
+
+On Apple silicon, Arduino's build runs an Intel-only helper (ctags), so
+Rosetta must be installed first:
+
+    softwareupdate --install-rosetta --agree-to-license
+
+Then, from this folder:
+
+    arduino-cli compile --fqbn esp32:esp32:esp32c6 firmware/ajar
+    arduino-cli board list
+    arduino-cli upload --fqbn esp32:esp32:esp32c6 -p <port> firmware/ajar
+    arduino-cli monitor -p <port> -c baudrate=115200
+
+`board list` shows the board's port. Serial output goes to the board's UART
+USB port. If you plug into the native USB port instead, add
+`--board-options CDCOnBoot=cdc` to both `compile` and `upload`.
+
+With no sensor attached, the board advertises as "Ajar Demo" and sends
+simulated readings, so the app can be tested before the sensor arrives.
+
+## App
+
+Needs Xcode 16 or later and XcodeGen (`brew install xcodegen`).
+
+    cd app
+    xcodegen generate
+    open Ajar.xcodeproj
+
+Run `xcodegen generate` again after adding or removing files. The Simulator
+has no Bluetooth, so the app shows demo readings there. To run it on an
+iPhone, pick your team under Signing & Capabilities.
+
+The tests in `app/AjarTests` use Swift Testing. Run them with Cmd-U.
