@@ -61,24 +61,6 @@ struct ContentView: View {
     }
 }
 
-extension AirQuality {
-    var color: Color {
-        switch self {
-        case .fresh: .green
-        case .stuffy: .orange
-        case .openWindow: .red
-        }
-    }
-
-    var message: String {
-        switch self {
-        case .fresh: "Air is fresh"
-        case .stuffy: "Getting stuffy"
-        case .openWindow: "Time to open a window"
-        }
-    }
-}
-
 extension Monitor.Status {
     var description: String {
         switch self {

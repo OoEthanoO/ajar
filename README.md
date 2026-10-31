@@ -32,7 +32,9 @@ Phase 2, making the app excellent (Jan–Feb, started early):
 - [x] Alert when the air goes stale: one notification when CO₂ reaches
       1200 ppm, then none until the room airs out below 800 ppm. Readings
       and alerts keep coming while Ajar is in the background.
-- [ ] Home-screen widget
+- [x] Home-screen widget, small and medium. It shows the latest reading and
+      what to do, and refreshes when the air changes level (at most every
+      15 minutes otherwise, to stay within iOS's refresh budget).
 
 ## Firmware
 
@@ -68,6 +70,9 @@ Needs Xcode 16 or later and XcodeGen (`brew install xcodegen`).
 
 Run `xcodegen generate` again after adding or removing files. The Simulator
 has no Bluetooth, so the app shows demo readings there. To run it on an
-iPhone, pick your team under Signing & Capabilities.
+iPhone, pick your team under Signing & Capabilities for both the Ajar and
+AjarWidget targets. Xcode also has to register the app group
+`group.com.ethanyanxu.ajar`, which the app and widget use to share the
+latest reading.
 
 The tests in `app/AjarTests` use Swift Testing. Run them with Cmd-U.

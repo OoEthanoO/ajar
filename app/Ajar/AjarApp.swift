@@ -14,7 +14,11 @@ struct AjarApp: App {
             fatalError("Couldn't open the reading history: \(error)")
         }
         let recorder = Recorder(context: container.mainContext, alert: notifier.postStaleAir)
-        _monitor = State(initialValue: Monitor(onReading: recorder.handle))
+        let widget = WidgetPublisher()
+        _monitor = State(initialValue: Monitor { reading, isDemo in
+            recorder.handle(reading, isDemo: isDemo)
+            widget.publish(reading, isDemo: isDemo)
+        })
     }
 
     var body: some Scene {

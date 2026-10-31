@@ -24,12 +24,42 @@ targets:
         NSBluetoothAlwaysUsageDescription: Ajar uses Bluetooth to read your classroom CO₂ monitor.
         # Keeps readings (and alerts) coming while Ajar is in the background.
         UIBackgroundModes: [bluetooth-central]
+    # The app and the widget share the latest reading through this group.
+    entitlements:
+      path: Ajar/Ajar.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.ethanyanxu.ajar]
+    dependencies:
+      - target: AjarWidget
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ethanyanxu.ajar
         TARGETED_DEVICE_FAMILY: "1"
     scheme:
       testTargets: [AjarTests]
+  AjarWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - AjarWidget
+      # Shared with the app
+      - Ajar/SensorReading.swift
+      - Ajar/Snapshot.swift
+      - Ajar/AirQualityStyle.swift
+    info:
+      path: AjarWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Ajar
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: AjarWidget/AjarWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.ethanyanxu.ajar]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ethanyanxu.ajar.widget
+        TARGETED_DEVICE_FAMILY: "1"
   AjarTests:
     type: bundle.unit-test
     platform: iOS
