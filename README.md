@@ -12,16 +12,25 @@ it. The plan and the reasons behind it are in [project.md](project.md).
 | `docs/protocol.md` | The Bluetooth format that the firmware and the app share. |
 | `docs/wiring.md` | Parts list and breadboard wiring. |
 
-## Status: phase 1, prototype (Nov–Dec)
+## Status
+
+Phase 1, prototype (Nov–Dec):
 
 - [x] Bluetooth protocol, using the standard Environmental Sensing Service
-- [x] Firmware written, with a demo mode that runs when no sensor is wired
+- [x] Firmware written and compiling, with a demo mode that runs when no
+      sensor is wired
 - [x] Bare-bones app: finds the monitor and shows CO₂, temperature and
       humidity. Its demo mode is what runs on the Simulator.
-- [ ] Compile the firmware (needs Rosetta; see below)
-- [ ] Get the parts and wire the breadboard
+- [x] Order the parts
+- [ ] Wire the breadboard
 - [ ] Flash the board and check readings in the serial monitor
 - [ ] Run the app on an iPhone and see live readings
+
+Phase 2, making the app excellent (Jan–Feb, started early):
+
+- [x] Keep readings on the phone, one a minute, and chart the last two hours
+- [ ] Alert when the air goes stale
+- [ ] Home-screen widget
 
 ## Firmware
 

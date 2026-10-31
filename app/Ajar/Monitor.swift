@@ -21,6 +21,8 @@ final class Monitor: NSObject {
 
     private(set) var status = Status.starting
     private(set) var reading: SensorReading?
+    /// Demo readings so far, for the chart. Demo readings are never saved.
+    private(set) var demoHistory: [SensorReading] = []
     private(set) var demoMode = false
     private(set) var bluetoothSupported = true
 
@@ -42,6 +44,7 @@ final class Monitor: NSObject {
         guard enabled != demoMode else { return }
         demoMode = enabled
         reading = nil
+        demoHistory = []
         if enabled {
             startDemo()
         } else {
@@ -61,9 +64,18 @@ final class Monitor: NSObject {
         demoTask = Task { [weak self] in
             var simulator = ClassroomSimulator()
             while !Task.isCancelled {
-                self?.reading = simulator.next()
+                self?.showDemo(simulator.next())
                 try? await Task.sleep(for: .seconds(2))
             }
+        }
+    }
+
+    private func showDemo(_ next: SensorReading) {
+        reading = next
+        demoHistory.append(next)
+        // 150 readings, 2 seconds apart, is the last five minutes.
+        if demoHistory.count > 150 {
+            demoHistory.removeFirst(demoHistory.count - 150)
         }
     }
 

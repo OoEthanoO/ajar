@@ -6,5 +6,6 @@ struct AjarApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: ReadingRecord.self)
     }
 }
