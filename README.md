@@ -22,9 +22,10 @@ Phase 1, prototype (Nov–Dec):
 - [x] Bare-bones app: finds the monitor and shows CO₂, temperature and
       humidity. Its demo mode is what runs on the Simulator.
 - [x] Order the parts
-- [ ] Wire the breadboard
-- [ ] Flash the board and check readings in the serial monitor
-- [ ] Run the app on an iPhone and see live readings
+- [x] Wire the breadboard
+- [x] Flash the board and check readings in the serial monitor
+- [x] Run the app on an iPhone and see live readings, saved to the
+      history once a minute
 
 Phase 2, making the app excellent (Jan–Feb, started early):
 
